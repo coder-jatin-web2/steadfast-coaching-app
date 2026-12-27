@@ -117,12 +117,25 @@ function AppRouter() {
 
   if (authLoading) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center gap-3 bg-[#eff8f9]">
-        <SteadfastLogo size={64} className="animate-pulse" />
-        <p className="text-sm font-extrabold text-[#0b2c4d] flex items-center gap-2">
-          <Loader2 className="w-4 h-4 animate-spin text-[#008996]" />
-          Loading Steadfast...
-        </p>
+      <div className="min-h-screen w-full flex flex-col items-center justify-center bg-gradient-to-br from-[#0b2c4d] via-[#006f7e] to-[#0faab6] text-white px-6 relative overflow-hidden">
+        <div className="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-[#26c6da]/20 blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-[#071e36]/40 blur-3xl pointer-events-none" />
+        <div className="relative z-10 flex flex-col items-center text-center">
+          <div className="w-24 h-24 rounded-[28px] bg-white shadow-2xl flex items-center justify-center mb-4">
+            <SteadfastLogo size={68} />
+          </div>
+          <h1 className="text-[32px] font-extrabold tracking-tight leading-none">Steadfast</h1>
+          <p className="text-[13px] font-medium text-[#c9f4f8] mt-1.5">
+            English Speaking Classes
+          </p>
+          <p className="font-script text-[22px] text-[#8ef0f6] mt-2">
+            Speak Better. Grow Bigger.
+          </p>
+          <div className="mt-7 flex items-center gap-2 text-xs font-semibold text-white/80">
+            <Loader2 className="w-4 h-4 animate-spin text-[#7fe9f0]" />
+            <span>Opening your dashboard...</span>
+          </div>
+        </div>
       </div>
     );
   }

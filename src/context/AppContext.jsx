@@ -1,4 +1,4 @@
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { AWARD_CATEGORIES } from '../data/seedData';
 import {
   SUPABASE_KEY,
@@ -72,6 +72,7 @@ export function AppProvider({ children }) {
   const [awards, setAwards] = useState([]);
   const [notifications, setNotifications] = useState([]);
   const [toast, setToast] = useState(null);
+  const loadedUserIdRef = useRef(null);
 
   const showToast = useCallback((message, type = 'success') => {
     const id = Date.now() + Math.random();
@@ -133,6 +134,7 @@ export function AppProvider({ children }) {
       if (bErr) throw bErr;
 
       const bById = new Map((bRows || []).map((b) => [b.id, b.name]));
+      loadedUserIdRef.current = userId;
       setCurrentProfile(myProfile);
       setBatchRows(bRows || []);
 
@@ -264,6 +266,13 @@ export function AppProvider({ children }) {
         }))
       );
     } catch (err) {
+      // If initial profile lookup failed (e.g. account deleted), sign out cleanly
+      if (loadedUserIdRef.current !== userId) {
+        loadedUserIdRef.current = null;
+        await supabase.auth.signOut().catch(() => {});
+        setSession(null);
+        setCurrentProfile(null);
+      }
       showToast(err.message || 'Failed to load data from Supabase', 'error');
     } finally {
       setDataLoading(false);
@@ -271,6 +280,7 @@ export function AppProvider({ children }) {
   }, [showToast]);
 
   const clearState = useCallback(() => {
+    loadedUserIdRef.current = null;
     setCurrentProfile(null);
     setBatchRows([]);
     setStudents([]);
@@ -282,7 +292,7 @@ export function AppProvider({ children }) {
     setNotifications([]);
   }, []);
 
-  // Initialize auth listener
+  // Initialize auth listener (zero Login-screen flash while restoring session)
   useEffect(() => {
     let mounted = true;
     checkHasOwner();
@@ -304,13 +314,17 @@ export function AppProvider({ children }) {
     } = supabase.auth.onAuthStateChange((event, nextSession) => {
       if (!mounted) return;
       setSession(nextSession);
-      if (nextSession?.user && (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED')) {
-        if (event === 'SIGNED_IN') {
-          loadWorkspaceData(nextSession.user.id);
+      if (nextSession?.user && event === 'SIGNED_IN') {
+        if (loadedUserIdRef.current !== nextSession.user.id) {
+          setAuthLoading(true);
+          loadWorkspaceData(nextSession.user.id).finally(() => {
+            if (mounted) setAuthLoading(false);
+          });
         }
       } else if (event === 'SIGNED_OUT') {
         clearState();
         checkHasOwner();
+        setAuthLoading(false);
       }
     });
 
@@ -1044,8 +1058,11 @@ export function AppProvider({ children }) {
     }
   };
 
+  // Keep loading splash visible until both session AND profile are resolved (prevents Login flash)
+  const isAuthBooting = authLoading || Boolean(session?.user && !currentProfile);
+
   const value = {
-    authLoading,
+    authLoading: isAuthBooting,
     dataLoading,
     hasOwner,
     students,
