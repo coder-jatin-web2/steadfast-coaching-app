@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #0b2c4d;
+  --color-navy-deep: #071e36;
+  --color-teal-deep: #007381;
+  --color-teal: #0092a1;
+  --color-teal-bright: #0fb5bd;
+  --color-aqua: #26c6da;
+  --color-aqua-soft: #9ce6ec;
+  --color-ice: #eef8f9;
+  --color-mint: #e1f4f6;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-script: "Dancing Script", Georgia, cursive;
+}
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: radial-gradient(circle at 12% 18%, #e4f7f8 0%, #f4fbfc 40%, #dff2f5 100%);
+  min-height: 100vh;
+  color: #0b2c4d;
+}
+
+.font-script {
+  font-family: var(--font-script);
+}
+
+/* Signature Steadfast gradients */
+.sf-btn-gradient {
+  background: linear-gradient(135deg, #008b99 0%, #09b3bb 52%, #19c6cb 100%);
+  box-shadow: 0 10px 22px -6px rgba(0, 146, 161, 0.45);
+}
+.sf-btn-gradient:hover {
+  background: linear-gradient(135deg, #007986 0%, #009ea8 55%, #12b6bc 100%);
+  box-shadow: 0 12px 24px -6px rgba(0, 146, 161, 0.55);
+}
+.sf-header-gradient {
+  background: linear-gradient(135deg, #0b2c4d 0%, #006a7a 58%, #10a6b2 100%);
+}
+.sf-card-shadow {
+  box-shadow: 0 10px 30px -12px rgba(11, 44, 77, 0.12), 0 2px 6px rgba(11, 44, 77, 0.04);
+}
+.sf-phone-shadow {
+  box-shadow: 0 26px 65px -18px rgba(7, 30, 54, 0.28), 0 4px 16px rgba(0, 146, 161, 0.08);
+}
+
+/* Subtle custom scrollbars */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 146, 161, 0.25);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 146, 161, 0.45);
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+.animate-float {
+  animation: floatSlow 4.5s ease-in-out infinite;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in {
+  animation: fadeInUp 0.28s ease-out both;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only-card {
+    box-shadow: none !important;
+    border: 1px solid #d5eaec !important;
+    margin: 0 auto !important;
+    max-width: 360px !important;
+    page-break-inside: avoid;
+  }
+}
