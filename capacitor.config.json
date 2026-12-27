@@ -3,7 +3,9 @@
   "appName": "Steadfast",
   "webDir": "dist",
   "server": {
-    "androidScheme": "https"
+    "url": "https://steadfast-coaching-app.vercel.app",
+    "androidScheme": "https",
+    "cleartext": false
   },
   "android": {
     "backgroundColor": "#0b2c4d"
