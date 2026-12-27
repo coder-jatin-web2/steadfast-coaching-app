@@ -1,4 +1,4 @@
-const CACHE_NAME = 'steadfast-app-v1';
+const CACHE_NAME = 'steadfast-app-v2';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();

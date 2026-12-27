@@ -1058,8 +1058,11 @@ export function AppProvider({ children }) {
     }
   };
 
-  // Keep loading splash visible until both session AND profile are resolved (prevents Login flash)
-  const isAuthBooting = authLoading || Boolean(session?.user && !currentProfile);
+  // Keep loading splash visible until session/profile AND initial owner check resolve (prevents Login <-> Setup flash)
+  const isAuthBooting =
+    authLoading ||
+    Boolean(session?.user && !currentProfile) ||
+    (!session?.user && hasOwner === null);
 
   const value = {
     authLoading: isAuthBooting,
