@@ -78,18 +78,18 @@ jobs:
           for folder, size in fg_sizes.items():
               target_dir = os.path.join(res_dir, folder)
               if os.path.isdir(target_dir):
-                  canvas = Image.new("RGBA", (size, size), (244, 251, 252, 255))
-                  inner = int(size * 0.72)
+                  canvas = Image.new("RGBA", (size, size), (255, 255, 255, 255))
+                  inner = int(size * 0.76)
                   resized = src.resize((inner, inner), Image.Resampling.LANCZOS)
                   offset = (size - inner) // 2
                   canvas.paste(resized, (offset, offset), resized)
                   canvas.save(os.path.join(target_dir, "ic_launcher_foreground.png"), "PNG")
 
-          # Update adaptive icon background color to Steadfast soft ice white
+          # Update adaptive icon background color to pure white matching official logo
           bg_path = os.path.join(res_dir, "values", "ic_launcher_background.xml")
           if os.path.isfile(bg_path):
               with open(bg_path, "w") as f:
-                  f.write('<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#F4FBFC</color>\n</resources>\n')
+                  f.write('<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#FFFFFF</color>\n</resources>\n')
 
           # Update Android app theme status bar color to Steadfast deep navy
           styles_path = os.path.join(res_dir, "values", "styles.xml")

@@ -1,49 +1,18 @@
 import React from 'react';
 
 /**
- * Stylized swirling "S" ribbon emblem matching the Steadfast photo
+ * Official Steadfast — "The Radical Change" logo mark
  */
 export function SteadfastLogo({ size = 56, className = '' }) {
-  const id = React.useId().replace(/:/g, '');
   return (
-    <svg
+    <img
+      src="/steadfast-logo.png"
+      alt="Steadfast — The Radical Change"
       width={size}
       height={size}
-      viewBox="0 0 80 80"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
-      aria-label="Steadfast Logo"
-    >
-      <defs>
-        <linearGradient id={`sfTop-${id}`} x1="18" y1="8" x2="66" y2="42" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#26c6da" />
-          <stop offset="55%" stopColor="#0097a7" />
-          <stop offset="100%" stopColor="#0b2c4d" />
-        </linearGradient>
-        <linearGradient id={`sfBot-${id}`} x1="60" y1="70" x2="16" y2="34" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#0b2c4d" />
-          <stop offset="55%" stopColor="#007f8e" />
-          <stop offset="100%" stopColor="#26c6da" />
-        </linearGradient>
-      </defs>
-      {/* Top ribbon swoop */}
-      <path
-        d="M60.5 18.5C55.2 12.6 46.5 9.8 36.8 11.4C24.8 13.4 16.5 21.8 17.8 30.8C18.9 38.2 26.8 42.1 38.2 44.1C33.4 40.3 30.5 36.4 30.9 31.4C31.5 24.4 38.8 19.6 48.2 19.9C53.2 20.1 57.4 21.3 61.5 23.6L60.5 18.5Z"
-        fill={`url(#sfTop-${id})`}
-      />
-      {/* Bottom ribbon swoop */}
-      <path
-        d="M19.5 61.5C24.8 67.4 33.5 70.2 43.2 68.6C55.2 66.6 63.5 58.2 62.2 49.2C61.1 41.8 53.2 37.9 41.8 35.9C46.6 39.7 49.5 43.6 49.1 48.6C48.5 55.6 41.2 60.4 31.8 60.1C26.8 59.9 22.6 58.7 18.5 56.4L19.5 61.5Z"
-        fill={`url(#sfBot-${id})`}
-      />
-      {/* Center sheen */}
-      <path
-        d="M27.5 34.5C32.5 39.2 46.5 39.8 52.5 45.5C47.2 38.2 34.2 35.8 27.5 34.5Z"
-        fill="#7fe9f0"
-        fillOpacity="0.65"
-      />
-    </svg>
+      style={{ width: size, height: size }}
+      className={`rounded-full object-contain bg-white shrink-0 ${className}`}
+    />
   );
 }
 
