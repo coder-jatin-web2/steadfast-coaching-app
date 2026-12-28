@@ -94,9 +94,10 @@ export function LoginPage() {
   return (
     <DesktopBackdrop showBrandColumn={true}>
       <div className="w-full sm:w-[410px] min-h-screen sm:min-h-[780px] bg-white sm:rounded-[38px] sm:border-[6px] sm:border-[#0d1f30] sf-phone-shadow relative overflow-hidden flex flex-col justify-between">
-        {/* Top Flowing Wave Header */}
+        {/* Top Flowing Wave Header (with Android status-bar safe spacer) */}
         <div className="relative">
-          <TopWaveBanner className="h-[104px]" />
+          <div className="bg-[#0b2c4d] sm:hidden sf-status-spacer" aria-hidden="true" />
+          <TopWaveBanner className="h-[100px]" />
         </div>
 
         {/* Center Brand & Form */}

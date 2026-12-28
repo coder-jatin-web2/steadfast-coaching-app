@@ -16,6 +16,26 @@
 
 :root {
   color-scheme: light;
+  --sf-safe-top: env(safe-area-inset-top, 0px);
+  --sf-safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Android Capacitor edge-to-edge safe spacing fallback (even when env() reports 0px) */
+html.sf-android-app {
+  --sf-safe-top: max(env(safe-area-inset-top, 0px), 38px);
+  --sf-safe-bottom: max(env(safe-area-inset-bottom, 0px), 18px);
+}
+
+.sf-safe-top {
+  padding-top: var(--sf-safe-top);
+}
+
+.sf-safe-bottom {
+  padding-bottom: max(12px, var(--sf-safe-bottom));
+}
+
+.sf-status-spacer {
+  height: var(--sf-safe-top);
 }
 
 body {

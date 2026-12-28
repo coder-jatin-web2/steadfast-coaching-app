@@ -14,13 +14,15 @@ export function StudentFrame({ children, activeTab = 'menu', onNavigate, showBot
   return (
     <DesktopBackdrop showBrandColumn={true}>
       <div className="w-full sm:w-[410px] min-h-screen sm:min-h-[790px] sm:max-h-[880px] bg-white sm:rounded-[38px] sm:border-[6px] sm:border-[#0d1f30] sf-phone-shadow relative overflow-hidden flex flex-col">
+        {/* Android status-bar safe spacer */}
+        <div className="bg-[#0b2c4d] shrink-0 sm:hidden sf-status-spacer" aria-hidden="true" />
         {/* Scrollable screen body */}
         <div className="flex-1 overflow-y-auto no-scrollbar flex flex-col">{children}</div>
 
         {/* Sleek bottom navigation bar */}
         {showBottomNav && (
           <nav
-            className="bg-white/95 backdrop-blur-md border-t border-[#e3f2f4] px-2 pt-2 pb-3 flex items-center justify-around shrink-0 z-20 no-print"
+            className="bg-white/95 backdrop-blur-md border-t border-[#e3f2f4] px-2 pt-2 sf-safe-bottom flex items-center justify-around shrink-0 z-20 no-print"
             aria-label="Student navigation"
           >
             {NAV_ITEMS.map(({ key, label, icon: Icon }) => {
